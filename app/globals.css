@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-geist-sans: "Inter", system-ui, sans-serif;
+    --font-display: "Playfair Display", serif;
+  }
+
+  * {
+    @apply border-ink-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans text-ink-900;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-ink-950 text-white text-sm font-medium tracking-wide transition-all duration-200 hover:bg-ink-800 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 border border-ink-950 text-ink-950 text-sm font-medium tracking-wide transition-all duration-200 hover:bg-ink-950 hover:text-white active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-ink-600 text-sm font-medium transition-colors hover:text-ink-950 hover:bg-ink-100 disabled:opacity-50;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 border border-ink-200 bg-white text-ink-950 placeholder-ink-400 text-sm focus:outline-none focus:border-ink-950 transition-colors;
+  }
+
+  .label {
+    @apply block text-xs font-medium tracking-wider uppercase text-ink-500 mb-1.5;
+  }
+
+  .card {
+    @apply bg-white border border-ink-100 overflow-hidden;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d6d6;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b0b0b0;
+}
+
+/* Selection */
+::selection {
+  background: #c8a96e33;
+  color: #0f0f0f;
+}
