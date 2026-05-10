@@ -1,4 +1,4 @@
-import { Role, OrderStatus } from "./prisma-enums";
+import { Role, OrderStatus } from "@prisma/client";
 
 export type { Role, OrderStatus };
 

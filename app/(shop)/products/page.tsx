@@ -26,14 +26,14 @@ async function getProducts(searchParams: Awaited<ProductsPageProps["searchParams
 
   if (parsed.search) {
     where.OR = [
-      { name: { contains: parsed.search } },
-      { description: { contains: parsed.search } },
-      { category: { contains: parsed.search } },
+      { name: { contains: parsed.search, mode: "insensitive" } },
+      { description: { contains: parsed.search, mode: "insensitive" } },
+      { category: { contains: parsed.search, mode: "insensitive" } },
     ];
   }
 
   if (parsed.category && parsed.category !== "all") {
-    where.category = { equals: parsed.category };
+    where.category = { equals: parsed.category, mode: "insensitive" };
   }
 
   const orderBy: Prisma.ProductOrderByWithRelationInput =
